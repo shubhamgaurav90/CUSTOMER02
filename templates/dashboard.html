@@ -1,0 +1,162 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - Customer Satisfaction{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-10">
+        <div class="card mb-4">
+            <div class="card-header">
+                <i class="bi bi-speedometer2 me-2"></i>Model Dashboard
+            </div>
+            <div class="card-body">
+                {% if error %}
+                <div class="alert alert-warning alert-dismissible fade show mb-4" role="alert">
+                    <i class="bi bi-exclamation-triangle me-1"></i> {{ error }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+                {% endif %}
+
+                {% if model_info %}
+                <div class="row mb-4">
+                    <div class="col-md-6 mb-3">
+                        <div class="card text-center">
+                            <div class="card-body">
+                                <h6 class="card-title text-primary mb-2">
+                                    <i class="bi bi-robot me-1"></i>Best Model
+                                </h6>
+                                <p class="card-text fs-5 fw-bold">{{ model_info.get('Best Model', 'N/A') }}</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <div class="card text-center">
+                            <div class="card-body">
+                                <h6 class="card-title text-success mb-2">
+                                    <i class="bi bi-graph-up me-1"></i>Model Accuracy
+                                </h6>
+                                <p class="card-text fs-5 fw-bold">{{ model_info.get('Accuracy', 'N/A') }}</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row mb-4">
+                    <div class="col-md-6 mb-3">
+                        <div class="card text-center">
+                            <div class="card-body">
+                                <h6 class="card-title text-info mb-2">
+                                    <i class="bi bi-clock-history me-1"></i>Training Date
+                                </h6>
+                                <p class="card-text fs-6">{{ model_info.get('Training Date', 'N/A') }}</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <div class="card text-center">
+                            <div class="card-body">
+                                <h6 class="card-title text-warning mb-2">
+                                    <i class="bi bi-info-circle me-1"></i>Status
+                                </h6>
+                                <p class="card-text">
+                                    <span class="badge bg-success fs-6">Ready</span>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% else %}
+                <div class="alert alert-info">
+                    <i class="bi bi-info-circle me-1"></i>
+                    <strong>Model not yet trained.</strong> Please run the data cleaning and model training scripts first.
+                </div>
+
+                <div class="card mt-3">
+                    <div class="card-header bg-light">
+                        <h6 class="mb-0">Training Instructions</h6>
+                    </div>
+                    <div class="card-body">
+                        <ol class="mb-0">
+                            <li>Open terminal in the project directory</li>
+                            <li>Run data cleaning: <code>python data_cleaning.py</code></li>
+                            <li>Train the model: <code>python train_model.py</code></li>
+                            <li>Start Flask app: <code>python app.py</code></li>
+                        </ol>
+                    </div>
+                </div>
+                {% endif %}
+
+                <!-- Feature Information -->
+                <hr class="my-4">
+
+                <h5 class="mb-3">
+                    <i class="bi bi-layers me-1"></i>Model Input Features (8)
+                </h5>
+                <div class="row">
+                    {% set features = [
+                        ('Customer Type', 'Binary'),
+                        ('Age', 'Numeric'),
+                        ('Flight Distance', 'Numeric (km)'),
+                        ('Entertainment', '1-5 Rating'),
+                        ('Baggage', '1-5 Rating'),
+                        ('Cleanliness', '1-5 Rating'),
+                        ('Departure Delay', 'Minutes'),
+                        ('Arrival Delay', 'Minutes')
+                    ] %}
+                    {% for feature, type in features %}
+                    <div class="col-md-6 col-lg-3 mb-3">
+                        <div class="card h-100">
+                            <div class="card-body text-center">
+                                <h6 class="card-title mb-1">{{ feature }}</h6>
+                                <small class="text-muted">{{ type }}</small>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+
+                <!-- System Information -->
+                <hr class="my-4">
+
+                <h5 class="mb-3">
+                    <i class="bi bi-gear me-1"></i>System Information
+                </h5>
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <tbody>
+                            <tr>
+                                <td><strong>Application</strong></td>
+                                <td>Customer Satisfaction Prediction System</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Framework</strong></td>
+                                <td>Flask Web Framework</td>
+                            </tr>
+                            <tr>
+                                <td><strong>ML Library</strong></td>
+                                <td>scikit-learn</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Target Variable</strong></td>
+                                <td>Customer Satisfaction (Binary)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Preprocessing</strong></td>
+                                <td>StandardScaler + SMOTE</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Models Trained</strong></td>
+                                <td>Random Forest, Gradient Boosting, SVM</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="alert alert-success mt-4">
+                    <i class="bi bi-check-circle me-1"></i> <strong>System Ready:</strong> Application is running and ready for predictions.
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

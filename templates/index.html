@@ -1,0 +1,105 @@
+{% extends "base.html" %}
+
+{% block title %}Home - Customer Satisfaction Prediction{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8 text-center mb-5">
+        <div class="card p-5">
+            <i class="bi bi-robot display-1 text-primary mb-4"></i>
+            <h1 class="display-4 fw-bold mb-3">Customer Satisfaction Predictor</h1>
+            <p class="lead text-muted mb-4">
+                Predict customer satisfaction using advanced machine learning algorithms.
+                Make data-driven decisions to improve customer experience.
+            </p>
+            <div class="d-flex justify-content-center gap-3 flex-wrap">
+                <a href="/predict" class="btn btn-primary btn-lg">
+                    <i class="bi bi-play-circle me-2"></i>Start Prediction
+                </a>
+                <a href="#features" class="btn btn-outline-primary btn-lg">
+                    <i class="bi bi-info-circle me-2"></i>Learn More
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Features Section -->
+<div id="features" class="row mb-5">
+    <div class="col-12 text-center mb-4">
+        <h2 class="display-5 fw-bold mb-3">Key Features</h2>
+        <p class="text-muted">Advanced AI technology for accurate predictions</p>
+    </div>
+
+    <div class="col-md-4 mb-4">
+        <div class="card h-100 text-center p-4">
+            <i class="bi bi-robot fs-1 text-primary mb-3"></i>
+            <h5 class="fw-bold mb-3">AI-Powered</h5>
+            <p class="text-muted">
+                State-of-the-art machine learning models trained on extensive customer data,
+                delivering accurate predictions.
+            </p>
+        </div>
+    </div>
+
+    <div class="col-md-4 mb-4">
+        <div class="card h-100 text-center p-4">
+            <i class="bi bi-lightning fs-1 text-success mb-3"></i>
+            <h5 class="fw-bold mb-3">Fast Results</h5>
+            <p class="text-muted">
+                Get instant predictions in milliseconds. Optimized algorithms ensure
+                real-time processing.
+            </p>
+        </div>
+    </div>
+
+    <div class="col-md-4 mb-4">
+        <div class="card h-100 text-center p-4">
+            <i class="bi bi-shield-check fs-1 text-info mb-3"></i>
+            <h5 class="fw-bold mb-3">Secure</h5>
+            <p class="text-muted">
+                Your data is processed securely with industry-standard security protocols.
+            </p>
+        </div>
+    </div>
+</div>
+
+<!-- Stats Section -->
+<div class="row mb-5">
+    <div class="col-lg-8 mx-auto">
+        <div class="card p-4">
+            <div class="row text-center">
+                <div class="col-md-3">
+                    <h2 class="display-4 fw-bold text-primary mb-2">79%</h2>
+                    <p class="text-muted mb-0">Accuracy</p>
+                </div>
+                <div class="col-md-3">
+                    <h2 class="display-4 fw-bold text-success mb-2">&lt;100ms</h2>
+                    <p class="text-muted mb-0">Response Time</p>
+                </div>
+                <div class="col-md-3">
+                    <h2 class="display-4 fw-bold text-info mb-2">100K+</h2>
+                    <p class="text-muted mb-0">Predictions</p>
+                </div>
+                <div class="col-md-3">
+                    <h2 class="display-4 fw-bold text-warning mb-2">24/7</h2>
+                    <p class="text-muted mb-0">Available</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- CTA Section -->
+<div class="row">
+    <div class="col-lg-6 mx-auto text-center">
+        <div class="card p-4">
+            <h3 class="fw-bold mb-3">Ready to Get Started?</h3>
+            <p class="text-muted mb-4">Make your first prediction now</p>
+            <a href="/predict" class="btn btn-primary btn-lg">
+                <i class="bi bi-rocket-takeoff me-2"></i>Start Predicting
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}

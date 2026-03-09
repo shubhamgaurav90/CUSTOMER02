@@ -1,0 +1,247 @@
+{% extends "base.html" %}
+
+{% block title %}Predict - Customer Satisfaction{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card p-4 mb-4">
+            <h1 class="text-center mb-4">Customer Satisfaction Prediction</h1>
+            <p class="text-center text-muted mb-4">Fill in the customer details below to get an AI-powered satisfaction prediction</p>
+
+            {% if error %}
+            <div class="alert alert-danger alert-dismissible fade show mb-4" role="alert">
+                <i class="bi bi-exclamation-triangle me-2"></i>
+                <strong>Prediction Error:</strong> {{ error }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+            {% endif %}
+
+            <form method="POST" id="predictionForm">
+                <!-- Customer Information -->
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <i class="bi bi-person-circle me-2"></i>Customer Information
+                    </div>
+                    <div class="card-body">
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label for="customer_type" class="form-label">
+                                    <i class="bi bi-person-badge me-1"></i>Customer Type
+                                </label>
+                                <select class="form-select" id="customer_type" name="Customer Type" required>
+                                    <option value="">Select customer type...</option>
+                                    <option value="0" {% if input_data.get('Customer Type') == '0.0' %}selected{% endif %}>Regular Customer</option>
+                                    <option value="1" {% if input_data.get('Customer Type') == '1.0' %}selected{% endif %}>Loyalty Member</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label for="age" class="form-label">
+                                    <i class="bi bi-calendar-date me-1"></i>Age
+                                </label>
+                                <input type="number" class="form-control" id="age" name="Age"
+                                       value="{{ input_data.get('Age', '') }}" min="18" max="100" required
+                                       placeholder="Enter age (18-100)">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Flight Information -->
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <i class="bi bi-airplane me-2"></i>Flight Details
+                    </div>
+                    <div class="card-body">
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label for="flight_distance" class="form-label">
+                                    <i class="bi bi-rulers me-1"></i>Flight Distance (km)
+                                </label>
+                                <input type="number" class="form-control" id="flight_distance" name="Flight Distance"
+                                       value="{{ input_data.get('Flight Distance', '') }}" min="100" max="10000" required
+                                       placeholder="Enter distance in km">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">
+                                    <i class="bi bi-star me-1"></i>Inflight Entertainment Rating
+                                </label>
+                                <div class="d-flex gap-2 flex-wrap justify-content-center" id="entertainment-rating">
+                                    {% for i in range(1, 6) %}
+                                    <button type="button" class="rating-btn" data-value="{{ i }}" onclick="setRating('inflight_entertainment', {{ i }})">{{ i }}</button>
+                                    {% endfor %}
+                                </div>
+                                <input type="hidden" id="inflight_entertainment" name="Inflight entertainment"
+                                       value="{{ input_data.get('Inflight entertainment', '') }}" required>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Service Ratings -->
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <i class="bi bi-tools me-2"></i>Service Quality Ratings
+                    </div>
+                    <div class="card-body">
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label">
+                                    <i class="bi bi-bag-check me-1"></i>Baggage Handling Rating
+                                </label>
+                                <div class="d-flex gap-2 flex-wrap justify-content-center" id="baggage-rating">
+                                    {% for i in range(1, 6) %}
+                                    <button type="button" class="rating-btn" data-value="{{ i }}" onclick="setRating('baggage_handling', {{ i }})">{{ i }}</button>
+                                    {% endfor %}
+                                </div>
+                                <input type="hidden" id="baggage_handling" name="Baggage handling"
+                                       value="{{ input_data.get('Baggage handling', '') }}" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">
+                                    <i class="bi bi-brightness-high me-1"></i>Cleanliness Rating
+                                </label>
+                                <div class="d-flex gap-2 flex-wrap justify-content-center" id="cleanliness-rating">
+                                    {% for i in range(1, 6) %}
+                                    <button type="button" class="rating-btn" data-value="{{ i }}" onclick="setRating('cleanliness', {{ i }})">{{ i }}</button>
+                                    {% endfor %}
+                                </div>
+                                <input type="hidden" id="cleanliness" name="Cleanliness" required>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Timing Information -->
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <i class="bi bi-clock me-2"></i>Flight Timing
+                    </div>
+                    <div class="card-body">
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label for="departure_delay" class="form-label">
+                                    <i class="bi bi-airplane-takeoff me-1"></i>Departure Delay (minutes)
+                                </label>
+                                <input type="number" class="form-control" id="departure_delay" name="Departure Delay in Minutes"
+                                       value="{{ input_data.get('Departure Delay in Minutes', '') }}" min="0" max="1440" required
+                                       placeholder="Enter delay in minutes">
+                            </div>
+                            <div class="col-md-6">
+                                <label for="arrival_delay" class="form-label">
+                                    <i class="bi bi-airplane-landing me-1"></i>Arrival Delay (minutes)
+                                </label>
+                                <input type="number" class="form-control" id="arrival_delay" name="Arrival Delay in Minutes"
+                                       value="{{ input_data.get('Arrival Delay in Minutes', '') }}" min="0" max="1440" required
+                                       placeholder="Enter delay in minutes">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Submit Button -->
+                <div class="text-center">
+                    <button type="submit" class="btn btn-primary btn-lg px-5">
+                        <i class="bi bi-robot me-2"></i>Generate Prediction
+                    </button>
+                    <p class="text-muted mt-3 mb-0">
+                        <i class="bi bi-info-circle me-1"></i>
+                        Prediction will be generated instantly using AI algorithms
+                    </p>
+                </div>
+            </form>
+
+            <!-- Prediction Results -->
+            {% if show_result %}
+            <div class="card mt-4 result-{{ 'satisfied' if 'Satisfied' in prediction else 'unsatisfied' }}">
+                <div class="card-body text-center p-4">
+                    {% if 'Satisfied' in prediction %}
+                        <i class="bi bi-check-circle text-success display-1 mb-3"></i>
+                        <h3 class="text-success mb-3">{{ prediction }}</h3>
+                        <p class="text-muted">Great! This customer is likely to be satisfied.</p>
+                    {% else %}
+                        <i class="bi bi-x-circle text-danger display-1 mb-3"></i>
+                        <h3 class="text-danger mb-3">{{ prediction }}</h3>
+                        <p class="text-muted">This customer may need additional attention.</p>
+                    {% endif %}
+
+                    <div class="mt-4">
+                        <h5>Confidence Level: {{ confidence }}%</h5>
+                        <div class="progress mb-3">
+                            <div class="progress-bar {{ 'bg-success' if 'Satisfied' in prediction else 'bg-danger' }}"
+                                 role="progressbar" style="width: {{ confidence }}%;"
+                                 aria-valuenow="{{ confidence }}" aria-valuemin="0" aria-valuemax="100">
+                                {{ confidence }}%
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="d-flex justify-content-center gap-3 flex-wrap mt-4">
+                        <button onclick="window.print()" class="btn btn-outline-secondary">
+                            <i class="bi bi-printer me-1"></i>Print Report
+                        </button>
+                        <a href="/predict" class="btn btn-primary">
+                            <i class="bi bi-arrow-repeat me-1"></i>Make Another Prediction
+                        </a>
+                        <a href="/dashboard" class="btn btn-outline-info">
+                            <i class="bi bi-graph-up me-1"></i>View Dashboard
+                        </a>
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    // Initialize ratings on page load
+    document.addEventListener('DOMContentLoaded', function() {
+        initializeRatings();
+    });
+
+    function initializeRatings() {
+        // Set initial ratings from form data
+        const ratings = {
+            'inflight_entertainment': {{ input_data.get('Inflight entertainment', '0')|float }},
+            'baggage_handling': {{ input_data.get('Baggage handling', '0')|float }},
+            'cleanliness': {{ input_data.get('Cleanliness', '0')|float }}
+        };
+
+        Object.keys(ratings).forEach(field => {
+            if (ratings[field] > 0) {
+                setRating(field, ratings[field]);
+            }
+        });
+    }
+
+    function setRating(fieldName, value) {
+        // Update hidden input
+        const inputField = document.getElementById(fieldName);
+        inputField.value = value;
+
+        // Update visual rating buttons with animation
+        const ratingContainer = document.getElementById(fieldName + '-rating');
+        const buttons = ratingContainer.querySelectorAll('.rating-btn');
+
+        buttons.forEach((btn, index) => {
+            const buttonValue = index + 1;
+            // Remove animation classes first
+            btn.classList.remove('animate-pop');
+            
+            if (buttonValue <= value) {
+                // Trigger animation by forcing a reflow
+                if (!btn.classList.contains('active')) {
+                    void btn.offsetWidth;
+                    btn.classList.add('animate-pop');
+                }
+                btn.classList.add('active');
+            } else {
+                btn.classList.remove('active');
+            }
+        });
+    }
+</script>
+{% endblock %}

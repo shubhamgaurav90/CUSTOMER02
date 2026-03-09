@@ -1,0 +1,160 @@
+{% extends "base.html" %}
+
+{% block title %}About - Customer Satisfaction{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card mb-4">
+            <div class="card-header">
+                <i class="bi bi-info-circle me-2"></i>About This Application
+            </div>
+            <div class="card-body">
+                <h5 class="mb-3">Project Overview</h5>
+                <p>
+                    The Customer Satisfaction Prediction System uses advanced machine learning to predict
+                    whether airline customers will be satisfied with their service based on various quality metrics.
+                </p>
+
+                <h5 class="mt-4 mb-3">Key Features</h5>
+                <ul class="list-group list-group-flush mb-4">
+                    <li class="list-group-item">
+                        <i class="bi bi-check2-circle text-success me-2"></i>
+                        <strong>AI-Powered:</strong> Multiple ML models for accurate predictions
+                    </li>
+                    <li class="list-group-item">
+                        <i class="bi bi-check2-circle text-success me-2"></i>
+                        <strong>SMOTE Resampling:</strong> Handles class imbalance
+                    </li>
+                    <li class="list-group-item">
+                        <i class="bi bi-check2-circle text-success me-2"></i>
+                        <strong>Feature Scaling:</strong> StandardScaler for optimal performance
+                    </li>
+                    <li class="list-group-item">
+                        <i class="bi bi-check2-circle text-success me-2"></i>
+                        <strong>Real-time:</strong> Instant predictions with confidence scores
+                    </li>
+                    <li class="list-group-item">
+                        <i class="bi bi-check2-circle text-success me-2"></i>
+                        <strong>Web Interface:</strong> User-friendly Flask application
+                    </li>
+                </ul>
+
+                <h5 class="mb-3">Input Features (8 Attributes)</h5>
+                <div class="table-responsive mb-4">
+                    <table class="table table-sm">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Feature</th>
+                                <th>Description</th>
+                                <th>Range/Type</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Customer Type</td>
+                                <td>Loyalty membership status</td>
+                                <td>Binary (0/1)</td>
+                            </tr>
+                            <tr>
+                                <td>Age</td>
+                                <td>Customer age</td>
+                                <td>18-100 years</td>
+                            </tr>
+                            <tr>
+                                <td>Flight Distance</td>
+                                <td>Distance of the flight</td>
+                                <td>100-10000 km</td>
+                            </tr>
+                            <tr>
+                                <td>Inflight Entertainment</td>
+                                <td>Entertainment system rating</td>
+                                <td>1-5 scale</td>
+                            </tr>
+                            <tr>
+                                <td>Baggage Handling</td>
+                                <td>Baggage service rating</td>
+                                <td>1-5 scale</td>
+                            </tr>
+                            <tr>
+                                <td>Cleanliness</td>
+                                <td>Aircraft cleanliness rating</td>
+                                <td>1-5 scale</td>
+                            </tr>
+                            <tr>
+                                <td>Departure Delay</td>
+                                <td>Departure delay in minutes</td>
+                                <td>0-1440 minutes</td>
+                            </tr>
+                            <tr>
+                                <td>Arrival Delay</td>
+                                <td>Arrival delay in minutes</td>
+                                <td>0-1440 minutes</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h5 class="mb-3">Machine Learning Models</h5>
+                <div class="row mb-4">
+                    <div class="col-md-4 mb-3">
+                        <div class="card text-center h-100">
+                            <div class="card-body">
+                                <i class="bi bi-tree text-success display-4 mb-2"></i>
+                                <h6 class="card-title">Random Forest</h6>
+                                <p class="card-text small">Ensemble learning method using multiple decision trees</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <div class="card text-center h-100">
+                            <div class="card-body">
+                                <i class="bi bi-graph-up text-primary display-4 mb-2"></i>
+                                <h6 class="card-title">Gradient Boosting</h6>
+                                <p class="card-text small">Sequential ensemble method for improved accuracy</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <div class="card text-center h-100">
+                            <div class="card-body">
+                                <i class="bi bi-bullseye text-warning display-4 mb-2"></i>
+                                <h6 class="card-title">SVM</h6>
+                                <p class="card-text small">Support Vector Machine for classification</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <h5 class="mb-3">Technical Stack</h5>
+                <div class="row">
+                    <div class="col-md-6">
+                        <h6>Backend</h6>
+                        <ul class="list-unstyled">
+                            <li><i class="bi bi-dot"></i> Python 3.8+</li>
+                            <li><i class="bi bi-dot"></i> Flask Framework</li>
+                            <li><i class="bi bi-dot"></i> scikit-learn</li>
+                            <li><i class="bi bi-dot"></i> pandas & numpy</li>
+                            <li><i class="bi bi-dot"></i> joblib</li>
+                        </ul>
+                    </div>
+                    <div class="col-md-6">
+                        <h6>Frontend</h6>
+                        <ul class="list-unstyled">
+                            <li><i class="bi bi-dot"></i> HTML5 & CSS3</li>
+                            <li><i class="bi bi-dot"></i> Bootstrap 5</li>
+                            <li><i class="bi bi-dot"></i> JavaScript</li>
+                            <li><i class="bi bi-dot"></i> Jinja2 Templates</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="alert alert-info mt-4">
+                    <i class="bi bi-lightbulb me-1"></i>
+                    <strong>Did you know?</strong> This system achieves ~79% accuracy in predicting customer satisfaction using advanced ML techniques and proper data preprocessing.
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
